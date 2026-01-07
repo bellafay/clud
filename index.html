@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简介卡片生成器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">✨ 个人简介卡片生成器</h1>
+
+        <div class="main-content">
+            <!-- 左侧：编辑面板 -->
+            <div class="editor-panel">
+                <h2>自定义内容</h2>
+
+                <div class="form-group">
+                    <label for="avatar">头像 URL</label>
+                    <input type="text" id="avatar" placeholder="https://example.com/avatar.jpg" value="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix">
+                </div>
+
+                <div class="form-group">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" placeholder="请输入姓名" value="张三">
+                </div>
+
+                <div class="form-group">
+                    <label for="title">职位/标题</label>
+                    <input type="text" id="title" placeholder="请输入职位" value="全栈开发工程师">
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">个人简介</label>
+                    <textarea id="bio" placeholder="介绍一下你自己..." rows="4">热爱编程，专注于Web开发和用户体验设计。喜欢探索新技术，致力于创造优雅的解决方案。</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email" placeholder="your@email.com" value="hello@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="location">地点</label>
+                    <input type="text" id="location" placeholder="城市，国家" value="北京，中国">
+                </div>
+
+                <div class="form-group">
+                    <label for="website">个人网站</label>
+                    <input type="url" id="website" placeholder="https://yourwebsite.com" value="https://example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>主题颜色</label>
+                    <div class="theme-selector">
+                        <button class="theme-btn" data-theme="gradient-purple" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)">紫色</button>
+                        <button class="theme-btn active" data-theme="gradient-blue" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)">蓝色</button>
+                        <button class="theme-btn" data-theme="gradient-orange" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%)">橙色</button>
+                        <button class="theme-btn" data-theme="gradient-green" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%)">绿色</button>
+                        <button class="theme-btn" data-theme="gradient-pink" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">粉色</button>
+                    </div>
+                </div>
+
+                <button class="download-btn" id="downloadBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    下载卡片
+                </button>
+            </div>
+
+            <!-- 右侧：预览面板 -->
+            <div class="preview-panel">
+                <h2>预览</h2>
+                <div class="card-wrapper">
+                    <div class="profile-card gradient-blue" id="profileCard">
+                        <div class="card-background"></div>
+                        <div class="card-content">
+                            <div class="avatar-wrapper">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Avatar" id="cardAvatar">
+                            </div>
+                            <h2 class="card-name" id="cardName">张三</h2>
+                            <p class="card-title" id="cardTitle">全栈开发工程师</p>
+                            <p class="card-bio" id="cardBio">热爱编程，专注于Web开发和用户体验设计。喜欢探索新技术，致力于创造优雅的解决方案。</p>
+
+                            <div class="card-info">
+                                <div class="info-item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                    <span id="cardEmail">hello@example.com</span>
+                                </div>
+                                <div class="info-item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    <span id="cardLocation">北京，中国</span>
+                                </div>
+                                <div class="info-item">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                    </svg>
+                                    <span id="cardWebsite">example.com</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
